@@ -19,18 +19,72 @@ double findMax(const vector<double>& numbers) {
     return maxValue;
 }
 
-int main() {
-    vector<double> numbers = {3.5, 7.2, 1.8, 9.1, 4.3, 6.7};
+
+// Функция для получения данных от пользователя
+vector<double> getUserInput() {
+    vector<double> numbers;
+    int n;
     
-    double result = findMax(numbers);
+    cout << "Введите количество элементов в массиве: ";
+    while (!(cin >> n) || n <= 0) {
+        cout << "Ошибка! Введите положительное целое число: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
     
-    cout << "Массив чисел: ";
-    for (double num : numbers) {
-        cout << num << " ";
+    cout << "Введите " << n << " элементов:" << endl;
+    for (int i = 0; i < n; i++) {
+        double value;
+        cout << "Элемент " << (i + 1) << ": ";
+        while (!(cin >> value)) {
+            cout << "Ошибка! Введите число: ";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+        numbers.push_back(value);
+    }
+    
+    return numbers;
+}
+
+// Функция для вывода вектора
+void printVector(const vector<double>& numbers) {
+    cout << "Введенный массив: ";
+    for (size_t i = 0; i < numbers.size(); i++) {
+        cout << numbers[i];
+        if (i < numbers.size() - 1) cout << ", ";
     }
     cout << endl;
+}
+
+int main() {
+    cout << "=== Программа поиска максимального значения ===" << endl;
+    cout << endl;
     
-    cout << "Максимальное значение: " << result << endl;
+    // Получаем данные от пользователя
+    vector<double> userNumbers = getUserInput();
+    
+    if (userNumbers.empty()) {
+        cout << "Массив пуст. Максимальное значение не определено." << endl;
+        return 1;
+    }
+    
+    // Выводим введенный массив
+    printVector(userNumbers);
+    cout << endl;
+    
+    // Находим максимум двумя способами
+    double maxManual = findMax(userNumbers);
+    
+    // Проверяем на NaN
+    if (isnan(maxManual)) {
+        cout << "Ошибка: не удалось найти максимальное значение." << endl;
+    } else {
+        cout << "Максимальное значение (ручная реализация): " << maxManual << endl;
+    }
+    
+    cout << endl;
+    cout << "Программа завершена." << endl;
     
     return 0;
 }
