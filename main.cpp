@@ -1,24 +1,24 @@
 #include <iostream>
 #include <vector>
 #include <limits>
+#include <algorithm>
 
 using namespace std;
 
-// Функция для нахождения максимального значения в векторе
-double findMax(const vector<double>& numbers) {
+// Функция для нахождения минимального значения в векторе
+double findMin(const vector<double>& numbers) {
     if (numbers.empty()) {
-        return numeric_limits<double>::quiet_NaN(); // Возвращаем NaN для пустого вектора
+        return numeric_limits<double>::quiet_NaN();
     }
     
-    double maxValue = numbers[0];
+    double minValue = numbers[0];
     for (size_t i = 1; i < numbers.size(); i++) {
-        if (numbers[i] > maxValue) {
-            maxValue = numbers[i];
+        if (numbers[i] < minValue) {
+            minValue = numbers[i];
         }
     }
-    return maxValue;
+    return minValue;
 }
-
 
 // Функция для получения данных от пользователя
 vector<double> getUserInput() {
@@ -58,30 +58,37 @@ void printVector(const vector<double>& numbers) {
 }
 
 int main() {
-    cout << "=== Программа поиска максимального значения ===" << endl;
+    cout << "=== Программа поиска минимального значения ===" << endl;
     cout << endl;
     
-    // Получаем данные от пользователя
     vector<double> userNumbers = getUserInput();
     
     if (userNumbers.empty()) {
-        cout << "Массив пуст. Максимальное значение не определено." << endl;
+        cout << "Массив пуст. Минимальное значение не определено." << endl;
         return 1;
     }
     
-    // Выводим введенный массив
     printVector(userNumbers);
     cout << endl;
     
-    // 1Находим максимум двумя способами
-    double maxManual = findMax(userNumbers);
+    double minManual = findMin(userNumbers);
     
-    // Проверяем на NaN
-    if (isnan(maxManual)) {
-        cout << "Ошибка: не удалось найти максимальное значение." << endl;
+    if (isnan(minManual)) {
+        cout << "Ошибка: не удалось найти минимальное значение." << endl;
     } else {
-        cout << "Максимальное значение (ручная реализация): " << maxManual << endl;
+        cout << "Минимальное значение (ручная реализация): " << minManual << endl;
+       
     }
+    
+    // Дополнительная информация
+    cout << endl;
+    cout << "Количество элементов: " << userNumbers.size() << endl;
+    cout << "Диапазон значений: от " << minManual;
+    
+    // Находим максимум для отображения диапазона
+    double maxValue = *max_element(userNumbers.begin(), userNumbers.end());
+    cout << " до " << maxValue << endl;
+    cout << "Размах: " << (maxValue - minManual) << endl;
     
     cout << endl;
     cout << "Программа завершена." << endl;
