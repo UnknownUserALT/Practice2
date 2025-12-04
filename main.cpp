@@ -73,7 +73,7 @@ int main() {
     printVector(userNumbers);
     cout << endl;
     
-    // Находим максимум двумя способами
+    // 1Находим максимум двумя способами
     double maxManual = findMax(userNumbers);
     
     // Проверяем на NaN
